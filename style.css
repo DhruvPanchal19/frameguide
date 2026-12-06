@@ -465,6 +465,83 @@ html, body {
   opacity: 1;
 }
 
+/* Suggestion Panel */
+#suggestion-panel {
+  position: absolute;
+  bottom: calc(var(--safe-bottom) + 220px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 12px 18px;
+  z-index: 5;
+  text-align: center;
+  max-width: 92%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#suggestion-panel.visible {
+  opacity: 1;
+}
+
+#suggestion-panel.hidden {
+  display: none;
+}
+
+.suggestion-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.suggestion-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.suggestion-icon {
+  font-size: 18px;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.suggestion-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.suggestion-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  opacity: 0.7;
+}
+
+.suggestion-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ff9f43;
+}
+
+.suggestion-hint {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+.suggestion-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
 /* Flash */
 #flash-overlay {
   position: fixed;

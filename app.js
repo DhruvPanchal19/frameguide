@@ -17,31 +17,49 @@ class FrameGuide {
       thirds: {
         name: 'Rule of Thirds',
         guide: 'Align subject at grid intersections',
+        lens: '1x Wide',
+        angle: 'Eye-Level',
+        angleDetail: 'Hold at eye level for natural, balanced framing',
         draw: (ctx, w, h) => this.drawThirds(ctx, w, h)
       },
       golden: {
         name: 'Golden Ratio',
         guide: 'Place key elements along golden lines',
+        lens: '2x Telephoto',
+        angle: 'Slightly Elevated',
+        angleDetail: 'Shoot from slightly above for flattering proportions',
         draw: (ctx, w, h) => this.drawGolden(ctx, w, h)
       },
       spiral: {
         name: 'Golden Spiral',
         guide: 'Position subject at spiral focal point',
+        lens: '3x Telephoto',
+        angle: 'Low Angle',
+        angleDetail: 'Shoot from below to create dynamic, powerful presence',
         draw: (ctx, w, h) => this.drawSpiral(ctx, w, h)
       },
       diagonal: {
         name: 'Diagonal',
         guide: 'Use leading lines to guide the eye',
+        lens: '0.5x Ultra Wide',
+        angle: 'Low to Ground',
+        angleDetail: 'Get low and shoot along ground plane for dramatic depth',
         draw: (ctx, w, h) => this.drawDiagonal(ctx, w, h)
       },
       center: {
         name: 'Center',
         guide: 'Center subject for powerful symmetry',
+        lens: '2x Telephoto',
+        angle: 'Eye-Level',
+        angleDetail: 'Face subject directly for commanding, symmetrical portrait',
         draw: (ctx, w, h) => this.drawCenter(ctx, w, h)
       },
       symmetry: {
         name: 'Symmetry',
         guide: 'Balance both sides for mirror effect',
+        lens: '1x Wide',
+        angle: 'Low Angle',
+        angleDetail: 'Shoot from below to emphasize architectural symmetry',
         draw: (ctx, w, h) => this.drawSymmetry(ctx, w, h)
       }
     };
@@ -344,7 +362,7 @@ class FrameGuide {
       this.drawGuide();
       this.updateUI();
       this.applyZoom();
-      this.showGuideInfo(this.styleGuides[styleName].guide);
+      this.showSuggestion();
     }
   }
 
@@ -417,6 +435,27 @@ class FrameGuide {
     this.guideTimeout = setTimeout(() => {
       info.classList.remove('visible');
     }, 3000);
+  }
+
+  showSuggestion() {
+    const guide = this.styleGuides[this.currentStyle];
+    if (!guide) return;
+
+    const lensEl = document.getElementById('suggestion-lens');
+    const angleEl = document.getElementById('suggestion-angle');
+    const angleDetailEl = document.getElementById('suggestion-angle-detail');
+
+    if (lensEl) lensEl.textContent = guide.lens;
+    if (angleEl) angleEl.textContent = guide.angle;
+    if (angleDetailEl) angleDetailEl.textContent = guide.angleDetail;
+
+    const panel = document.getElementById('suggestion-panel');
+    if (panel) panel.classList.add('visible');
+  }
+
+  hideSuggestion() {
+    const panel = document.getElementById('suggestion-panel');
+    if (panel) panel.classList.remove('visible');
   }
 
   capturePhoto() {
