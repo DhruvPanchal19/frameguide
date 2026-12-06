@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="FrameGuide - Perfect photo composition assistant">
+  <title>FrameGuide</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+  <div id="app">
+    <!-- Camera View -->
+    <div id="camera-container">
+      <video id="camera" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="zoom-indicator"></div>
+    </div>
+
+    <!-- Top Bar -->
+    <div id="top-bar">
+      <button id="btn-style" class="top-btn" aria-label="Composition style">
+        <span class="icon">◈</span>
+        <span id="style-name">Rule of Thirds</span>
+      </button>
+      <button id="btn-capture" class="capture-btn" aria-label="Take photo">
+        <div class="capture-ring">
+          <div class="capture-inner"></div>
+        </div>
+      </button>
+      <button id="btn-settings" class="top-btn" aria-label="Settings">
+        <span class="icon">⚙</span>
+      </button>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div id="bottom-controls">
+      <div id="style-picker">
+        <button class="style-option active" data-style="thirds" data-zoom="1x" data-label="Rule of Thirds">
+          <span class="style-icon">⊞</span>
+          <span class="style-label">3×3</span>
+        </button>
+        <button class="style-option" data-style="golden" data-zoom="1x" data-label="Golden Ratio">
+          <span class="style-icon">✦</span>
+          <span class="style-label">Golden</span>
+        </button>
+        <button class="style-option" data-style="spiral" data-zoom="1.5x" data-label="Golden Spiral">
+          <span class="style-icon">◎</span>
+          <span class="style-label">Spiral</span>
+        </button>
+        <button class="style-option" data-style="diagonal" data-zoom="1x" data-label="Diagonal">
+          <span class="style-icon">⟋</span>
+          <span class="style-label">Diagonal</span>
+        </button>
+        <button class="style-option" data-style="center" data-zoom="2x" data-label="Center">
+          <span class="style-icon">⊕</span>
+          <span class="style-label">Center</span>
+        </button>
+        <button class="style-option" data-style="symmetry" data-zoom="1x" data-label="Symmetry">
+          <span class="style-icon">☸</span>
+          <span class="style-label">Mirror</span>
+        </button>
+      </div>
+
+      <!-- Zoom Controls -->
+      <div id="zoom-controls">
+        <button id="zoom-out" class="zoom-btn" aria-label="Zoom out">−</button>
+        <span id="zoom-level">1.0×</span>
+        <button id="zoom-in" class="zoom-btn" aria-label="Zoom in">+</button>
+      </div>
+
+      <!-- Preset Modes -->
+      <div id="preset-picker">
+        <button class="preset-option" data-preset="portrait" data-style="center" data-zoom="2x">
+          <span>👤</span> Portrait
+        </button>
+        <button class="preset-option" data-preset="landscape" data-style="thirds" data-zoom="1x">
+          <span>🏔</span> Landscape
+        </button>
+        <button class="preset-option" data-preset="street" data-style="diagonal" data-zoom="1x">
+          <span>🏙</span> Street
+        </button>
+        <button class="preset-option" data-preset="macro" data-style="center" data-zoom="3x">
+          <span>🔍</span> Macro
+        </button>
+        <button class="preset-option" data-preset="minimal" data-style="thirds" data-zoom="1x">
+          <span>◻</span> Minimal
+        </button>
+        <button class="preset-option" data-preset="symmetry" data-style="symmetry" data-zoom="1x">
+          <span>☸</span> Symmetry
+        </button>
+      </div>
+
+      <!-- Flip Camera -->
+      <button id="btn-flip" class="flip-btn" aria-label="Flip camera">
+        <span>⇄</span>
+      </button>
+    </div>
+
+    <!-- Style Selector Modal -->
+    <div id="style-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Choose Composition</h3>
+        <div class="modal-options">
+          <button class="modal-option active" data-style="thirds" data-zoom="1x">
+            <span class="modal-icon">⊞</span>
+            <span class="modal-title">Rule of Thirds</span>
+            <span class="modal-desc">Classic 3×3 grid for balanced framing</span>
+          </button>
+          <button class="modal-option" data-style="golden" data-zoom="1x">
+            <span class="modal-icon">✦</span>
+            <span class="modal-title">Golden Ratio</span>
+            <span class="modal-desc">Natural proportions for elegant shots</span>
+          </button>
+          <button class="modal-option" data-style="spiral" data-zoom="1.5x">
+            <span class="modal-icon">◎</span>
+            <span class="modal-title">Golden Spiral</span>
+            <span class="modal-desc">Dynamic flow for compelling subjects</span>
+          </button>
+          <button class="modal-option" data-style="diagonal" data-zoom="1x">
+            <span class="modal-icon">⟋</span>
+            <span class="modal-title">Diagonal</span>
+            <span class="modal-desc">Leading lines for depth and motion</span>
+          </button>
+          <button class="modal-option" data-style="center" data-zoom="2x">
+            <span class="modal-icon">⊕</span>
+            <span class="modal-title">Center</span>
+            <span class="modal-desc">Powerful symmetry for strong subjects</span>
+          </button>
+          <button class="modal-option" data-style="symmetry" data-zoom="1x">
+            <span class="modal-icon">☸</span>
+            <span class="modal-title">Symmetry</span>
+            <span class="modal-desc">Perfect mirror balance and harmony</span>
+          </button>
+        </div>
+        <button id="modal-close" class="modal-close">✕</button>
+      </div>
+    </div>
+
+    <!-- Guide Lines Info -->
+    <div id="guide-info">
+      <span id="guide-text">Align subject at grid intersections</span>
+    </div>
+
+    <!-- Flash -->
+    <div id="flash-overlay"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
